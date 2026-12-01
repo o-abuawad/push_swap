@@ -4,3 +4,5 @@ a.out
 push_swap
 # Ignore temporary files
 temp/
+obj/
+*.gch

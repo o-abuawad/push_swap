@@ -3,31 +3,32 @@
 /*                                                        :::      ::::::::   */
 /*   assign_index.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yahia <yahia@student.42.fr>                +#+  +:+       +#+        */
+/*   By: osama </var/spool/mail/osama>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 15:10:36 by osama             #+#    #+#             */
-/*   Updated: 2026/11/25 16:12:25 by yahia            ###   ########.fr       */
+/*   Updated: 2026/12/01 07:37:00 by osama            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-static void	sort_arr(int *a, int size)
+
+static void	sort_arr(int *arr, int size)
 {
 	int	i;
 	int	j;
 	int	tmp;
 
 	i = 0;
-	j = 0;
 	while (i < size - 1)
 	{
+		j = 0;
 		while (j < size - i - 1)
 		{
-			if (a[j] > a[j + 1])
+			if (arr[j] > arr[j + 1])
 			{
-				tmp = a[j];
-				a[j] = a[j + 1];
-				a[j + 1] = tmp;
+				tmp = arr[j];
+				arr[j] = arr[j + 1];
+				arr[j + 1] = tmp;
 			}
 			j++;
 		}
@@ -61,8 +62,8 @@ int	assign_index(t_stack *a)
 	t_node	*curr;
 	int		i;
 
-	if(!a || !a->head || a->size = 0)
-		return ;
+	if (!a || !a->head || a->size <= 0)
+		return (0);
 	arr = malloc(sizeof(int) * a->size);
 	if (!arr)
 		return (0);

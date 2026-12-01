@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parse_new.c                                        :+:      :+:    :+:   */
+/*   checkandparse.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: osama </var/spool/mail/osama>              +#+  +:+       +#+        */
+/*   By: oabu-awa <oabu-awa@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 13:37:54 by osama             #+#    #+#             */
-/*   Updated: 2026/11/16 14:12:08 by osama            ###   ########.fr       */
+/*   Updated: 2026/12/01 07:38:00 by oabu-awa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,16 +55,20 @@ static void	append_node(t_stack *a, t_node *node)
 	a->size++;
 }
 
-int	parse_to_stack(char **args, int start,t_stack *a)
+int	parse_to_stack(char **args, int start, t_stack *a)
 {
 	long	val;
+	int		ok;
 	t_node	*node;
 
-	while (args && args[start])
+	if (!args || !args[start])
+		return (0);
+	while (args[start])
 	{
-		is_digit(args[start]);
-		val = ft_atoi(args[start]);
-		if (val < -2147483648 || val > 2147483647 || has_duplicate(a, (int)val))
+		if (!is_valid_num(args[start]))
+			return (0);
+		val = ft_atol(args[start], &ok);
+		if (!ok || has_duplicate(a, (int)val))
 			return (0);
 		node = new_node((int)val);
 		if (!node)
