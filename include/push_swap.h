@@ -98,7 +98,7 @@ void	medium_sort(t_ps *ps);
 void	complex_sort(t_ps *ps);
 void	adaptive_sort(t_ps *ps);
 void	sortthree(t_ps *ps);
-void	partition_b(t_ps *ps, int pivot);
+void	partition_b(t_ps *ps, int pivot, int minind);
 void	push_backa(t_ps *ps);
 int		getpivot(int maxind, int minind);
 

@@ -6,7 +6,7 @@
 /*   By: yahia <yahia@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 11:37:32 by yahia             #+#    #+#             */
-/*   Updated: 2026/12/01 07:37:00 by oabu-awa         ###   ########.fr       */
+/*   Updated: 2026/12/09 13:32:01 by yahia            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,17 +51,23 @@ void	sortthree(t_ps *ps)
 		sorter(ps);
 }
 
-void	partition_b(t_ps *ps, int pivot)
+void	partition_b(t_ps *ps, int pivot, int minind)
 {
 	int	count;
+	int	mid;
 
+	mid = minind+(pivot -minind) / 2;
 	if (!ps || !ps->a.head || ps->a.size <= 0)
 		return ;
 	count = ps->a.size;
-	while (count > 0)
+	while (count > 0 && ps->a.size > 3)
 	{
-		if (pivot > ps->a.head->index)
+		if (pivot >= ps->a.head->index)
+		{
 			pb(ps);
+			if (ps->b.size > 1 && ps->b.head->index < mid)
+				rb(ps);
+		}
 		else
 			ra(ps);
 		count--;

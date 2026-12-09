@@ -6,7 +6,7 @@
 /*   By: yahia <yahia@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 11:37:32 by yahia             #+#    #+#             */
-/*   Updated: 2026/12/01 07:37:00 by oabu-awa         ###   ########.fr       */
+/*   Updated: 2026/12/09 13:33:00 by yahia            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ void	complex_sort(t_ps *ps)
 	{
 		arrange(&maxind, &minind, &ps->a);
 		pivot = getpivot(maxind, minind);
-		partition_b(ps, pivot);
+		partition_b(ps, pivot, minind);
 	}
 	sortthree(ps);
 	push_backa(ps);
