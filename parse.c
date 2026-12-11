@@ -12,44 +12,70 @@
 
 #include "push_swap.h"
 
+static int	set_mode(t_options *options, t_mode mode)
+{
+	if (options->mode_set)
+		return (-1);
+	options->mode = mode;
+	options->mode_set = 1;
+	return (1);
+}
+
 static int	check_flag(const char *arg, t_options *options)
 {
 	if (!ft_strcmp(arg, "--simple"))
-		options->mode = SIMPLE;
-	else if (!ft_strcmp(arg, "--medium"))
-		options->mode = MEDIUM;
-	else if (!ft_strcmp(arg, "--complex"))
-		options->mode = COMPLEX;
-	else if (!ft_strcmp(arg, "--adaptive"))
-		options->mode = ADAPTIVE;
-	else if (!ft_strcmp(arg, "--bench"))
+		return (set_mode(options, SIMPLE));
+	if (!ft_strcmp(arg, "--medium"))
+		return (set_mode(options, MEDIUM));
+	if (!ft_strcmp(arg, "--complex"))
+		return (set_mode(options, COMPLEX));
+	if (!ft_strcmp(arg, "--adaptive"))
+		return (set_mode(options, ADAPTIVE));
+	if (!ft_strcmp(arg, "--bench"))
+	{
+		if (options->bench)
+			return (-1);
 		options->bench = 1;
-	else
-		return (0);
-	return (1);
+		return (1);
+	}
+	return (0);
+}
+
+static int	parse_arg_str(const char *arg, t_stack *a)
+{
+	char	**tokens;
+	int		res;
+
+	tokens = ft_split(arg, ' ');
+	if (!tokens || !tokens[0])
+		return (free_split(tokens), 0);
+	res = parse_to_stack(tokens, 0, a);
+	free_split(tokens);
+	return (res);
 }
 
 int	parse_args(int argc, char **argv, t_ps *ps)
 {
-	int		i;
-	int		num_args;
-	char	**tokens;
-	int		res;
+	int	i;
+	int	flag;
 
 	i = 1;
-	while (i < argc && check_flag(argv[i], &ps->opt))
-		i++;
-	num_args = argc - i;
-	if (num_args <= 0)
-		return (0);
-	if (num_args == 1)
+	while (i < argc)
 	{
-		tokens = ft_split(argv[i], ' ');
-		if (!tokens || !tokens[0])
-			return (free_split(tokens), 0);
-		res = parse_to_stack(tokens, 0, &ps->a);
-		free_split(tokens);
-		return (res);
+		flag = check_flag(argv[i], &ps->opt);
+		if (flag == -1)
+			return (0);
+		if (flag == 0)
+			break ;
+		i++;
 	}
-	return (parse_to_stack(argv, i, &ps->a));
+	if (argc - i <= 0)
+		return (0);
+	while (i < argc)
+	{
+		if (!parse_arg_str(argv[i], &ps->a))
+			return (0);
+		i++;
+	}
+	return (1);
 }

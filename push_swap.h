@@ -40,6 +40,7 @@ typedef enum e_mode
 typedef struct s_options
 {
 	t_mode	mode;
+	int		mode_set;
 	int		bench;
 }	t_options;
 

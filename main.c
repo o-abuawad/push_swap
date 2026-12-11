@@ -19,6 +19,7 @@ static void	init_ps(t_ps *ps)
 	ps->b.head = NULL;
 	ps->b.size = 0;
 	ps->opt.mode = ADAPTIVE;
+	ps->opt.mode_set = 0;
 	ps->opt.bench = 0;
 	ps->bench.disorder = 0.0;
 	ps->bench.strategy = "Adaptive";

@@ -47,7 +47,7 @@ void	sortthree(t_ps *ps)
 			sa(ps);
 		return ;
 	}
-	if (ps->a.size >= 3 && ps->a.head->next->next)
+	if (ps->a.size == 3 && ps->a.head->next->next)
 		sorter(ps);
 }
 
@@ -55,16 +55,19 @@ void	partition_b(t_ps *ps, int pivot, int minind)
 {
 	int	count;
 	int	mid;
+	int	to_push;
 
 	mid = minind + (pivot - minind) / 2;
 	if (!ps || !ps->a.head || ps->a.size <= 0)
 		return ;
 	count = ps->a.size;
-	while (count > 0 && ps->a.size > 3)
+	to_push = pivot - minind + 1;
+	while (count > 0 && to_push > 0)
 	{
 		if (pivot >= ps->a.head->index)
 		{
 			pb(ps);
+			to_push--;
 			if (ps->b.size > 1 && ps->b.head->index < mid)
 				rb(ps);
 		}

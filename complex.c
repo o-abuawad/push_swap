@@ -47,8 +47,11 @@ void	complex_sort(t_ps *ps)
 	{
 		arrange(&maxind, &minind, &ps->a);
 		pivot = getpivot(maxind, minind);
+		if (pivot > maxind - 3)
+			pivot = maxind - 3;
 		partition_b(ps, pivot, minind);
 	}
-	sortthree(ps);
+	if (!is_sorted(&ps->a))
+		sortthree(ps);
 	push_backa(ps);
 }
