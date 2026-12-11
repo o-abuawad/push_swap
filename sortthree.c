@@ -56,7 +56,7 @@ void	partition_b(t_ps *ps, int pivot, int minind)
 	int	count;
 	int	mid;
 
-	mid = minind+(pivot -minind) / 2;
+	mid = minind + (pivot - minind) / 2;
 	if (!ps || !ps->a.head || ps->a.size <= 0)
 		return ;
 	count = ps->a.size;
