@@ -36,19 +36,15 @@ SRCS = main.c \
 	   split.c
 
 OBJ_DIR = obj
-OBJS = $(addprefix $(OBJ_DIR)/,$(SRCS:.c=.o))
+OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
-$(OBJ_DIR)/%.o: %.c push_swap.h
-	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) -c $< -o $@
-
 clean:
-	rm -rf $(OBJ_DIR)
+	rm -rf $(OBJS)
 
 fclean: clean
 	rm -f $(NAME)
